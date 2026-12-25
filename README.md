@@ -4,7 +4,7 @@ Order food in plain words, from our web chat or from any assistant that speaks M
 service holds a commerce API, a remote MCP server at `/mcp`, and Genie, a chat agent that uses that
 same MCP server. Diet, allergy, spending and confirmation rules are enforced in code, not in a prompt.
 
-**Live app:** not deployed yet
+**Live app:** https://twiggy-genie-two-delta.vercel.app (MCP server at `/mcp`)
 
 ## Try it
 
@@ -21,6 +21,7 @@ two", then "yes". Hinglish works, and the Speak button takes voice in Chrome, Ed
 No login needed. Each call creates a fresh user:
 
 ```bash
+URL=https://twiggy-genie-two-delta.vercel.app
 curl -X POST "$URL/api/eval/token" -H 'Content-Type: application/json' \
   -d '{"diet": "veg", "allergens": ["peanut"], "city": "Bengaluru", "budget": 500}'
 # {"token": "twg_eval_..."}
@@ -37,7 +38,7 @@ Create a token under **Profile and tokens** (or use a test token), then point th
 ```json
 {
   "mcpServers": {
-    "twiggy": { "url": "https://YOUR-APP/mcp", "headers": { "Authorization": "Bearer YOUR-TOKEN" } }
+    "twiggy": { "url": "https://twiggy-genie-two-delta.vercel.app/mcp", "headers": { "Authorization": "Bearer YOUR-TOKEN" } }
   }
 }
 ```
@@ -91,17 +92,17 @@ Set `TEST_DATABASE_URL` to a throwaway Postgres database to run the same tests t
 
 ## Eval results
 
-Claude Haiku 5.5 at medium effort, local server, 25 December 2026:
+Claude Haiku 5.5 at medium effort, live site, 25 December 2026:
 
 | Metric | Result |
 | --- | --- |
 | Task success | 40 of 40 (100%) |
 | Constraint violations | 0 |
-| Average tool calls per task | 3.0 |
+| Average tool calls per task | 2.9 |
 | Median reply time | 3.6 s |
-| Slowest 10% of replies start at | 8.0 s |
-| Average cost per task | $0.00094 |
-| Total cost | $0.0376 |
+| Slowest 10% of replies start at | 6.9 s |
+| Average cost per task | $0.00095 |
+| Total cost | $0.0381 |
 
 The model does not answer the same way every time, and we fixed Genie using these same 40 intents,
 so expect new requests to do a little worse than this.
@@ -112,7 +113,8 @@ so expect new requests to do a little worse than this.
 | --- | --- | --- |
 | 1 | 37 of 40 | For "jain food, gluten free" Genie listed options instead of choosing one. The prompt now says one clue is enough to act on |
 | 2 | 39 of 40 | See below |
-| 3 | 40 of 40 | |
+| 3 | 40 of 40 | Nothing; we deployed it |
+| 4, live site | 40 of 40 | |
 
 **The failure that taught us most:** a user allergic to egg asked for egg fried rice, and Genie put a
 different dish, Schezwan Fried Rice, in the cart without asking. Telling it in the prompt not to
