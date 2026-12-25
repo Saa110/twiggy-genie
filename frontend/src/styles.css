@@ -113,6 +113,9 @@ article.user { justify-items: end; }
 .mic.on { background: var(--bad); border-color: var(--bad); color: #fff; }
 
 .cart { background: var(--paper); border-left: 1px solid var(--line); padding: 24px 20px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
+.budget { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.budget .link { font-size: 0.875rem; }
+.budget-form { display: grid; gap: 10px; }
 .lines { display: grid; gap: 12px; }
 .lines li { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; }
 .dish { min-width: 0; line-height: 1.3; }

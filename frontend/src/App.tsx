@@ -48,7 +48,7 @@ export function App() {
       </header>
       {/* The chat stays mounted so a visit to settings does not lose it. */}
       <div className="page" hidden={page !== "chat"}>
-        <Chat key={chatNumber} account={account} />
+        <Chat key={chatNumber} account={account} onSaved={setAccount} />
       </div>
       {page === "settings" && <Settings account={account} onSaved={setAccount} />}
     </div>

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { api, chat, type Account, type Cart, type Order, type Preview } from "./api";
+import { Budget } from "./Budget";
 import { CartPanel, Totals } from "./CartPanel";
 import { OrderCard } from "./OrderCard";
 import { ToolTrace, type ToolStep } from "./ToolTrace";
@@ -27,7 +28,8 @@ const sameCart = (a: Cart, b: Cart | null) =>
   JSON.stringify(a.items.map((i) => [i.dish_id, i.quantity])) ===
   JSON.stringify(b?.items.map((i) => [i.dish_id, i.quantity]));
 
-export function Chat({ account }: { account: Account }) {
+export function Chat(props: { account: Account; onSaved: (account: Account) => void }) {
+  const { account } = props;
   const [messages, setMessages] = useState<Message[]>([]);
   const [cart, setCart] = useState<Cart | null>(null);
   const [ideas, setIdeas] = useState<{ greeting: string; ideas: string[] } | null>(null);
@@ -221,6 +223,13 @@ export function Chat({ account }: { account: Account }) {
       </main>
       <CartPanel
         cart={cart}
+        budget={
+          <Budget
+            budget={account.budget}
+            disabled={busy}
+            onSave={(budget) => api<Account>("/profile", "PATCH", { budget }).then(props.onSaved)}
+          />
+        }
         disabled={busy}
         onQuantity={(id, quantity) => change(`/cart/items/${id}`, "PUT", { quantity })}
         onClear={() => change("/cart", "DELETE")}

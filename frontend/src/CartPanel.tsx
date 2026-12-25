@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { Cart } from "./api";
 
 export function VegMark({ type }: { type: string }) {
@@ -20,6 +21,7 @@ export function Totals({ cart }: { cart: Cart }) {
 
 export function CartPanel(props: {
   cart: Cart | null;
+  budget: ReactNode;
   disabled: boolean;
   onQuantity: (dishId: string, quantity: number) => void;
   onClear: () => void;
@@ -31,6 +33,7 @@ export function CartPanel(props: {
       <aside className="cart" aria-label="Cart">
         <h2>Cart</h2>
         <p className="quiet">Nothing here yet. Delivery is free when dishes come to more than ₹250.</p>
+        {props.budget}
       </aside>
     );
   const limits = [...cart.avoid_allergens.map((a) => `no ${a.replace("_", " ")}`), ...(cart.veg_only ? ["veg only"] : [])];
@@ -60,6 +63,7 @@ export function CartPanel(props: {
       </ul>
       {limits.length > 0 && <p className="quiet">For this cart: {limits.join(", ")}</p>}
       <Totals cart={cart} />
+      {props.budget}
       {cart.warnings.map((w) => (
         <p key={w} className="warning">{w}</p>
       ))}

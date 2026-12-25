@@ -137,6 +137,24 @@ def test_above_2000_needs_two_confirmations(user, dishes):
     assert u.call("place_order", confirmation_id=second).ok
 
 
+def test_user_can_set_change_and_remove_their_budget(user, dishes):
+    u = user()
+    fill(u, dishes)
+
+    def save(budget):
+        reply = u.http.patch("/api/profile", json={"budget": budget}, headers=u.auth)
+        assert reply.status_code == 200 and reply.json()["budget"] == budget
+        assert reply.json()["diet"]  # the rest of the profile is untouched
+        return any("budget" in w for w in u.call("view_cart").data["warnings"])
+
+    assert save(1)
+    assert not save(100_000)
+    assert save(1)
+    assert not save(None)
+    bad = u.http.patch("/api/profile", json={"budget": -5}, headers=u.auth)
+    assert bad.status_code == 422
+
+
 def test_allergen_words():
     assert normalize_allergens(["Peanuts", "tree nuts", "Milk"]) == ["dairy", "peanut", "tree_nut"]
     assert normalize_allergens(["nuts"]) == ["peanut", "tree_nut"]
