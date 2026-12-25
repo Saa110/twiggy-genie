@@ -88,7 +88,7 @@ Set `TEST_DATABASE_URL` to a throwaway Postgres database to run the same tests t
 | G2 Preference memory (past favourites) | Done |
 | G3 Live order tracking in the chat | Done |
 | Bonus: Hinglish and suggestions by time of day | Done |
-| Bonus: voice | Built; still to be checked with a real microphone |
+| Bonus: voice | Done; checked by hand with a real microphone |
 
 ## Eval results
 
